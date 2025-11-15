@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    
+    <div id="signUpPage">
+        <h1 id="heading"></h1>
+        <!-- <h2>Sign Up</h2> -->
+        
+        <div id="signUp-form">
+
+        
+        
+        <h2>Welcome</h2>
+        <hr>
+        <input type="text" id="userName" placeholder="User Name">
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="password" id="password" placeholder="Password">
+        <p class="FP">Forget Password</p>
+        <button id="countinue" onclick="countinue()">Countinue</button>
+        <!-- <input type="button" value="countinue" id="countinue"> -->
+        <p class="dont">Already have an account ? <span id="l-in-a" onclick="login_a()">Log in</span></p>
+            </div>
+    </div>
+    
+    <div id="loginPage">
+        <div id="login-Form">
+            <h2>Welcome</h2>
+        <hr>
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="password" id="password" placeholder="Password">
+        <p class="FP">Forget Password</p>
+        <button id="login" onclick="login()">Login</button>
+        <p class="dont">Don't have an account ? <span id="s-Up-a" onclick="signUp_a()">Sign Up</span></p>
+        </div>
+    </div>
+
+<div id="mainWeb">
+        <main>
+        <img src="img/Screenshot_12.png" alt="">
+        <header>
+        <p id="home">NOIR</p>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#services">SERVICES</a></li>
+                <li><a href="projects">PROJECTS</a></li>
+                <li><a href="blog">BLOG</a></li>
+                <li><a href="about">ABOUT</a></li>
+                <li><a href="contact">CONTACT</a></li>
+            </ul>
+            
+        </nav>
+        <button id="l-s" onclick="login_a ()">Log-in / Sign-Up</button>
+    </header>
+    <div class="content">
+        <h1>Freelance Brand Designer</h1>
+        <p>Hi, I'm Walker, a passionate UX Designer dedicated to creating user-friendly digital experiences.</p>
+        <button>Get in touch</button>
+    </div>
+    </main>
+    
+    <div id="services">
+        <h2>SERVICES</h2>
+        <img id="img" src="img/Screenshot_12.png" alt="">
+        
+        <div class="boxes">
+            <div class="box1"><div class="sec"><h3>01</h3> <i class="fa-solid fa-share"></i></div>
+            <h2>Brand Identity Design</h2>
+            <p>Blend of strategic thinking and creative flair to craft a digital identity that resonates and captivates.kits you need to create a true website within minutes.</p>
+            </div>
+            <div class="box2"><div class="sec"><h3>02</h3> <i class="fa-solid fa-share"></i></div>
+            <h2>Visual Design</h2>
+            <p>Blend of artistic intuition with strategic insight to craft a visual identity.</p>
+            </div>
+            <div class="box3"><div class="sec"><h3>03</h3> <i class="fa-solid fa-share"></i></div>
+            <h2>UX Research</h2>
+            <p>Blend of functionality with aesthetics to create delightful experience.</p>
+            </div>
+            <div class="box4"><div class="sec"><h3>04</h3> <i class="fa-solid fa-share"></i></div>
+            <h2>Art Direction</h2>
+            <p>Blend of strategic thinking and creative flair to craft a digital identity that resonates and captivates.kits you need to create a true website within minutes.</p>
+            </div>
+        </div>
+        <img id="img" src="img/Screenshot_12.png" alt="">
+    </div>   
+</div>
+
+
+    <script>
+        let signupPage = document.getElementById('signUpPage');
+        let loginPage = document.getElementById('loginPage');
+        let mainWeb = document.getElementById('mainWeb');
+        // let userP = prompt()
+        function countinue(){
+            let user = document.getElementById('userName');
+            let userValue = user.value;
+            let heading = document.getElementById('heading');
+            localStorage.setItem("user", userValue)
+            
+            signupPage.style.display = "none";
+            loginPage.style.display = "block";
+            
+            let set = localStorage.getItem("user");
+            // heading.innerText = set 
+            console.log(set);
+            user.value = ""
+
+            // let signUp = document.getElementById("signUp")
+            // signUp.style.display = "none";
+        }
+        function signUp_a () {
+            signupPage.style.display = "none";
+            loginPage.style.display = "block";
+            
+        }
+        function login_a () {
+            loginPage.style.display = "none";
+            mainWeb.style.display = "none";
+            signupPage.style.display = "block";
+            
+        }
+
+        function login () {
+            // signupPage.style.display = "block";
+            loginPage.style.display = "none";
+            mainWeb.style.display = "block";
+        }
+        
+    </script>
+</body>
+</html>
